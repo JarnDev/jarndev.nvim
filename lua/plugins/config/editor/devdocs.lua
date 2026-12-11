@@ -1,6 +1,7 @@
 -- Offline documentation from devdocs.io (cppreference for C/C++ by default), browsed
 -- with the snacks picker. Group <leader>i. More docs: <leader>ii, e.g. python~3.12,
--- javascript, typescript, node.
+-- javascript, typescript, node. core/cppref.lua and core/pyref.lua (<leader>ik) show the
+-- entry for the symbol under the cursor; pyref also runs single entries through convert().
 
 -- Replaces the plugin's HTML -> markdown step (one pandoc run per page). pandoc 3.11 reads
 -- a bare <pre> as plain text with line breaks, so it gets a <code> to become a code block;

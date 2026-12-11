@@ -10,6 +10,7 @@ return {
         'hover.providers.lsp',
         'hover.providers.dictionary',
         'core.cppref', -- C/C++: cppreference page from the offline devdocs (<leader>ik)
+        'core.pyref', -- Python: docs.python.org entry from the offline devdocs (<leader>ik)
         -- 'hover.providers.diagnostic', 'hover.providers.dap', 'hover.providers.man',
         -- 'hover.providers.gh', 'hover.providers.gh_user', 'hover.providers.jira',
         -- 'hover.providers.fold_preview', 'hover.providers.highlight',
@@ -27,13 +28,15 @@ return {
       mouse_delay = 1000,
     }
 
-    -- K stays clangd; this one shows the cppreference page (explanation + example)
+    -- K stays the LSP's hover; this one shows the reference docs (explanation + example)
+    local refs = { c = 'core.cppref', cpp = 'core.cppref', python = 'core.pyref' }
     vim.keymap.set('n', '<leader>ik', function()
-      if vim.bo.filetype ~= 'c' and vim.bo.filetype ~= 'cpp' then
-        return vim.notify('cppreference: only in C/C++ buffers', vim.log.levels.WARN)
+      local provider = refs[vim.bo.filetype]
+      if not provider then
+        return vim.notify('Reference docs: only in C/C++ and Python buffers', vim.log.levels.WARN)
       end
-      require('hover').open { providers = { 'core.cppref' } }
-    end, { desc = 'Docs: cppreference for the symbol (explanation + example)' })
+      require('hover').open { providers = { provider } }
+    end, { desc = 'Docs: reference for the symbol (cppreference / Python docs)' })
 
     -- K is reserved for LSP hover (set buffer-local in LspAttach below).
     -- gK opens the provider picker (dictionary, etc).

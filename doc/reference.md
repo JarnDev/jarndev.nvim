@@ -721,7 +721,7 @@ declarations show as a `cpp` block, member lists as bullet lists, no raw HTML.
 | `<leader>ii` | Install another doc set (`python~3.12`, `javascript`, `typescript`, `node`...) |
 | `<leader>iv` | Browse the files of a doc set |
 | `<leader>id` | Delete a doc set |
-| `<leader>ik` | C/C++: cppreference page for the symbol under the cursor (explanation + example) in a hover |
+| `<leader>ik` | Reference for the symbol under the cursor in a hover: cppreference in C/C++, docs.python.org entry in Python |
 
 ### overseer.nvim
 
@@ -801,8 +801,8 @@ bufferline counters all pick them up.
 | Key | Action |
 | --- | --- |
 | `K` | LSP hover *(buffer, set on LspAttach)* |
-| `gK` | Choose a hover provider (LSP, dictionary, cppreference in C/C++) |
-| `<leader>ik` | C/C++: cppreference page in the hover *(see devdocs)* |
+| `gK` | Choose a hover provider (LSP, dictionary, cppreference in C/C++, Python docs) |
+| `<leader>ik` | C/C++: cppreference page; Python: docs.python.org entry *(see devdocs)* |
 | mouse hover | Hover after 1 s (`mousemoveevent` is on) |
 
 `K` is pinned to `vim.lsp.buf.hover` in any LSP buffer so hover.nvim's provider
@@ -816,6 +816,15 @@ page is found from the word under the cursor plus the scope clangd reports
 Press `<leader>ik` again to enter the popup and scroll to the example. On a machine
 without the docs yet, the first `<leader>ik` starts the download (~100 MB, pandoc)
 and says to try again once devdocs reports it done (~1.5 min).
+
+In Python, `<leader>ik` (`lua/core/pyref.lua`) does the same with the docs.python.org
+entry from `python~3.12` (the system `python3`): pyright's definition gives the module
+and the enclosing classes, so `s.split` opens `str.split`, `c.most_common` opens
+`collections.Counter.most_common` and `join` from `os.path` opens `os.path.join`; on a
+module name it shows the module's introduction. Only standard-library symbols resolve.
+Python pages hold a whole module, so the entry is cut from devdocs' raw download
+(`docs/python~3.12.json`) and converted on the fly. The first use downloads it (~20 MB,
+~20 s).
 
 ### auto-session
 
